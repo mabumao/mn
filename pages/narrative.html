@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>故事 - 古原</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* 故事页面布局 */
+        .narrative-container {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-top: 60px; /* 增加与顶部导航栏的距离 */
+        }
+        
+        .story-section {
+            width: 70%;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 5px;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin: 0 auto; /* 居中显示 */
+        }
+        
+        /* 古原模式下的故事部分背景和文字颜色 */
+        body:not(.modern-theme) .story-section {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .story-section h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        /* 章节项目样式 */
+        .chapter-item {
+            position: relative;
+            padding: 10px;
+            margin-bottom: 5px;
+            border-left: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        .chapter-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.05);
+            transition: all 0.5s ease;
+        }
+        
+        .chapter-item:hover::before {
+            left: 0;
+        }
+        
+        .chapter-item:hover {
+            border-left-color: #333;
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+        
+        /* 弹出文本框样式 */
+        .chapter-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .chapter-modal-content {
+            position: relative;
+            background-color: #fff;
+            margin: 50px auto;
+            padding: 30px;
+            width: 80%;
+            max-width: 800px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* 古原模式下的章节模态框背景和文字颜色 */
+        body:not(.modern-theme) .chapter-modal-content {
+            background-color: rgba(0, 0, 0, 0.9);
+            color: #fff;
+        }
+        
+        .chapter-modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #333;
+        }
+        
+        /* 古原模式下的关闭按钮颜色 */
+        body:not(.modern-theme) .chapter-modal-close {
+            color: #fff;
+        }
+        
+        .chapter-modal-close:hover {
+            color: #000;
+        }
+        
+        .chapter-title {
+            display: block;
+            font-weight: bold;
+            padding: 5px 0;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 24px;
+        }
+        
+        .chapter-image {
+            display: block;
+            max-width: 100%;
+            margin: 0 auto 20px;
+            border-radius: 5px;
+        }
+        
+        .chapter-text {
+            font-family: 'SimSun', serif;
+            text-align: justify;
+            text-indent: 2em;
+            line-height: 2;
+        }
+        
+        .chapter-text p {
+            margin-bottom: 1.5em;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .story-section {
+                width: 95%;
+                margin-bottom: 20px;
+            }
+            
+            .chapter-modal-content {
+                width: 95%;
+                padding: 15px;
+                margin: 30px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ink-background">
+        <div class="ink-animation"></div>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo" id="theme-toggle"><a href="../index.html"><img src="../images/guyuan.png" alt="古原" class="theme-icon"></a></div>
+            <a href="../index.html" class="home-btn">返回主页</a>
+            <ul class="nav-links">
+                <li><a href="lore.html">世界观</a></li>
+                <li><a href="characters.html">人物</a></li>
+                <li><a href="narrative.html" class="active">故事</a></li>
+                <li><a href="gallery.html">画廊</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="narrative-container">
+        <!-- 古原故事 -->
+        <div class="story-section ancient-content">
+            <h2>古原故事</h2>
+            <div class="chapter-list ancient-chapters">
+                <div class="chapter-item" data-type="ancient" data-title="序章：剑客之死" data-image="../images/8C67769AACC0ACAC51C5D42EAD36EB2A.png" data-text="<p>李悼，曾经是天下第一剑客，狐狸宗主，想方设法为族群争夺势力，最后被判罪孽深重。实际上是人类害怕狐狸爬到头上，李悼算祸害人间的大妖，被除妖师合力剿杀。</p><p>那一日，天色阴沉，仿佛预示着不祥。李悼站在山巅，看着远处的人类城池，心中满是愤怒与不甘。他的族人被人类猎杀、奴役，而他，作为狐族的领袖，却无力改变这一切。</p><p>“今日，我李悼，要让人类付出代价！”他高声宣告，手中长剑出鞘，寒光闪烁。</p><p>然而，他不知道的是，这一切都在人类的预料之中。镇妖司早已布下天罗地网，就等着他自投罗网。</p><p>当数百名除妖师围攻而来时，李悼才明白自己中了圈套。但为时已晚，即使他剑法通神，也难敌如此多的强敌。</p><p>最终，在一片血色中，天下第一剑客倒下了。临死前，他看到了自己的九条尾巴，心中有个声音告诉他：“剁一根尾巴，换一世重生。”</p><p>于是，他咬牙切齿地斩下了自己的一条尾巴...</p>">序章：剑客之死</div>
+                
+                <div class="chapter-item" data-type="ancient" data-title="第一章：起手" data-image="../images/5FAC80A28F5CFB3CAB599A5BE901D582.png" data-text="<p>李悼醒来时，发现自己身处一个陌生的鸡舍，周围是咯咯叫的母鸡。他低头看自己的手，惊讶地发现手指已经变成了狐爪。</p><p>“这是...重生了？”他喃喃自语，回忆起自己是如何被除妖师围攻致死的。但奇怪的是，他对前世的记忆只剩下模糊的片段，只记得自己是狐族，是剑客，还有那个最深的执念——为族群争取平等。</p><p>他环顾四周，意识到自己被发配到这个偏远的村庄养鸡。这是对妖怪最低贱的安排，连看家护院都不如。</p><p>心中的怒火再次燃起，李悼看着那些无辜的鸡，突然感到一阵饥饿。“既然如此，那就从这里开始吧...”</p><p>他露出了狐狸的尖牙，扑向了第一只鸡。血腥的屠杀开始了，这个小小的鸡舍成了他发泄愤怒的地方。</p><p>当村民发现鸡舍的惨状时，李悼已经不见踪影。他带着满身的血迹，向着村庄走去。这个复兴根据点，将成为他复仇的第一站。</p><p>然而，他不知道的是，他的行为已经引起了镇妖司的注意。一场新的追捕即将开始...</p>">第一章：起手</div>
+                
+                <div class="chapter-item" data-type="ancient" data-title="第二章：救赎" data-image="../images/CB3629EB656DD2B8DE87F7A007C04461.png" data-text="<p>村庄的屠杀引来了镇妖司的精英除妖师。李悼虽然身手不凡，但失去了八条尾巴的他，力量大不如前。在一场激烈的战斗后，他身受重伤，逃入深山。</p><p>血流不止，意识模糊，李悼靠在一棵古树下，等待死亡的降临。“看来这一世也要结束了...”他苦笑着，准备再次斩下一条尾巴。</p><p>就在这时，一个身影出现在他面前。是一个人类女性，穿着朴素的衣裳，手里拿着草药。</p><p>“你受伤了。”她简单地说，然后蹲下来，开始为他包扎伤口。</p><p>李悼警惕地看着她：“你不怕我是妖怪？”</p><p>女子微微一笑：“妖怪也会流血，也会痛，不是吗？”</p><p>这句话触动了李悼的心。多少年了，从未有人类这样平等地对待他。</p><p>在女子的照料下，李悼的伤势逐渐好转。他们在山中的小屋里生活，女子教他种植花草，烹饪食物，欣赏自然的美好。</p><p>慢慢地，李悼心中的仇恨开始消融。他开始思考，或许人类和妖怪之间，可以有另一种相处方式。</p><p>“也许，和平共处也不错...”他看着远处的夕阳，心中涌起一丝希望。</p><p>然而，他不知道的是，这个救他的女子，有着不为人知的身份和目的...</p>">第二章：救赎</div>
+                
+                <div class="chapter-item" data-type="ancient" data-title="第三章：真相" data-image="../images/0643558135D504BA433665D70C4FDB9E.png" data-text="<p>平静的日子持续了半年。这一天，李悼外出采药，偶然遇到了一个熟悉的身影——他第一世的好友，虎族的老大哥。</p><p>“小李？真的是你吗？”老虎惊讶地看着他，“你...变了很多。”</p><p>李悼心中一震：“你认得我？”</p><p>“当然，虽然你少了很多尾巴，四肢也变得像兽类，但我怎么会认不出你？”老虎拍了拍他的肩膀，“大家都以为你死了，没想到你还活着。”</p><p>通过老虎，李悼了解到更多关于自己前世的事情，以及自己重生后的变化。他这才明白，每次重生，他都会失去一部分人类的特征，逐渐退化成兽态。</p><p>就在这时，一只大黄狗出现在他们面前。这是村里的狗妹，看似憨厚，总是跟在李悼身边。</p><p>“主人，你在这啊！”狗妹摇着尾巴跑过来。</p><p>老虎看了狗妹一眼，低声对李悼说：“小心这只狗，她不是表面看起来那么简单。”</p><p>李悼疑惑地看着狗妹，心中升起一丝警惕。</p><p>回到小屋后，李悼发现养母不在家。他开始在屋内搜寻，想找到一些线索。在一个隐秘的抽屉里，他发现了一封信，上面盖着仙界的印章。</p><p>信中写道：“继续监视狐妖李悼，一旦发现异常，立即上报。”</p><p>李悼的心如坠冰窟。原来，这个让他重新相信人类的女子，实际上是仙界派来监视他的人！</p><p>就在这时，门开了，养母站在门口，看着手持信件的李悼，脸上的表情从惊讶变为了冷漠...</p>">第三章：真相</div>
+                
+                <div class="chapter-item" data-type="ancient" data-title="第四章：抉择" data-image="../images/4C1E118956A011DC6F6145A65CC7EDD8.png" data-text="<p>“所以，这一切都是谎言？”李悼的声音颤抖着，手中的信件被捏得皱皱巴巴。</p><p>养母没有否认，只是平静地说：“我的确是奉命监视你，但我对你的关心不是假的。”</p><p>“骗子！”李悼怒吼，体内的妖力暴涌而出，“我竟然相信了你，相信了人类可以与妖族和平共处！”</p><p>养母叹了口气：“李悼，你看不到吗？正是因为你的存在，才有和平的可能。你已经改变了，不再是那个只知道杀戮的妖怪。”</p><p>李悼冷笑：“改变？为什么要改变？人类从未改变过对妖族的态度！”</p><p>就在这时，狗妹冲了进来，站在养母身边，露出了獠牙。</p><p>“你也是他们的一员？”李悼看着曾经形影不离的狗妹，心更加冰冷。</p><p>狗妹低下头：“对不起，主人...我别无选择。人类利用我们犬族的善良，封锁了我们的脉门，让我们只能做他们的忠心伴侣。”</p><p>李悼看着眼前的两人，突然感到一阵疲惫。他曾经的信念、希望，在这一刻全部崩塌。</p><p>“我该怎么办？”他喃喃自语，“继续复仇？还是放弃？这个世界，真的有我的容身之处吗？”</p><p>就在他迷茫之际，一个身影从窗外跃入——是老虎。</p><p>“小李，别被骗了！”老虎大喊，“我刚刚发现，有一群除妖师正在靠近这里。这是个陷阱！”</p><p>李悼看向养母，后者的眼中闪过一丝愧疚。</p><p>“是真的，”养母承认，“仙界已经决定彻底清除你。但我可以帮你逃走。”</p><p>李悼站在十字路口，面临着人生中最重要的抉择：是相信养母，冒险逃离？还是与老虎一起，再次踏上复仇之路？或者...还有第三条路？</p><p>窗外，除妖师的脚步声越来越近...</p>">第四章：抉择</div>
+            </div>
+        </div>
+        
+        <!-- 现代故事 -->
+        <div class="story-section modern-content">
+            <h2>现代故事</h2>
+            <div class="chapter-list modern-chapters">
+                <div class="chapter-item" data-type="modern" data-title="序章：异能觉醒" data-image="../images/8C67769AACC0ACAC51C5D42EAD36EB2A.png" data-text="<p>李涛是一名普通的大学生，学习成绩优秀，生活平静。直到那个雨夜，一切都改变了。</p><p>那天晚上，他在图书馆自习到很晚。回宿舍的路上，一场突如其来的暴雨让他不得不在一栋废弃建筑里暂避。就在这时，一道刺眼的闪电击中了建筑，整个世界在他眼前扭曲。</p><p>当他醒来时，发现自己躺在医院的病床上，身边是焦急的养父母。医生说他只是轻微脑震荡，没有大碍。但李涛知道，有什么东西变了。</p><p>出院后，他开始感受到奇怪的能力——他能够感知他人的情绪，甚至看到一些零碎的记忆片段。这种能力让他困惑不已，也让他开始质疑自己的身世。</p><p>一天，当他不小心触碰到养母的手时，一段陌生的记忆闪现在他脑海中：一个婴儿被交到她手中，背景是一个神秘的实验室。这让李涛震惊不已，决定寻找自己的真实身份。</p><p>就在这时，一个自称林虎的陌生人找到了他，警告他有人在追踪他，并告诉他：'你不是唯一一个，这个城市里还有更多像你一样的人。'</p><p>李涛的平静生活就此打破，一段关于身份、真相和抉择的旅程就此开始...</p>">序章：异能觉醒</div>
+                
+                <div class="chapter-item" data-type="modern" data-title="第一章：隐秘世界" data-image="../images/5FAC80A28F5CFB3CAB599A5BE901D582.png" data-text="<p>林虎带李涛来到一个隐蔽的地下基地，这里是自由联盟的秘密据点。李涛惊讶地发现，这里聚集了许多拥有各种异能的人。</p><p>'我们都是异能者，'林虎解释道，'政府称我们为'特殊人才'，但实际上，我们只是他们的实验品和工具。'</p><p>林虎告诉李涛，十年前，一场秘密实验导致了异能现象的出现。政府迅速封锁了消息，成立了异能管理局来控制和利用异能者。那些拒绝登记或被认为有威胁的异能者，要么被关进秘密设施，要么被迫逃亡。</p><p>'你的能力很特殊，'林虎说，'感知系异能很罕见，而且你似乎能看到别人的记忆，这让你非常危险——对他们来说。'</p><p>李涛难以接受这些信息，但当他用能力触碰基地里的其他人时，看到的记忆片段证实了林虎的话。他看到了政府的追捕、秘密实验和无尽的逃亡。</p><p>就在这时，警报声响起。'他们找到我们了！'有人喊道。林虎迅速带领李涛通过秘密通道逃离。在混乱中，李涛与林虎走散了。</p><p>独自一人的李涛不得不在陌生的城市中躲避追捕。就在他走投无路时，一个熟悉的身影出现了——他的大学同学陈雪。</p><p>'跟我来，'她说，'我知道一个安全的地方。'</p><p>李涛犹豫了一下，但没有其他选择，只能跟着她离开。他不知道的是，陈雪的出现并非巧合，而是一个精心设计的局...</p>">第一章：隐秘世界</div>
+                
+                <div class="chapter-item" data-type="modern" data-title="第二章：双面间谍" data-image="../images/0643558135D504BA433665D70C4FDB9E.png" data-text="<p>陈雪带李涛来到一栋高级公寓，解释说这是她家族的一处安全屋。李涛感到疑惑，但暂时接受了这个解释。</p><p>'我一直知道你很特别，'陈雪微笑着说，'从大一认识你的时候就感觉到了。'</p><p>李涛试图用能力感知陈雪的情绪，却发现自己无法读取她的任何信息，就像撞上了一堵无形的墙。这让他更加警惕。</p><p>几天后，当陈雪外出时，李涛开始在公寓里搜寻线索。在一个隐藏的保险箱中，他发现了一份文件，上面有星辰集团的标志和他自己的照片与资料。</p><p>就在这时，陈雪回来了。'我猜你已经知道了，'她平静地说，'是的，我为星辰集团工作，我的任务是监视你。'</p><p>李涛感到被背叛，但陈雪解释说情况比他想象的复杂得多。星辰集团表面上是一家科技公司，实际上在研究异能现象。与政府不同，他们不是要控制异能者，而是想了解异能的本质和起源。</p><p>'我们相信异能是人类进化的下一步，而不是应该被控制的威胁，'陈雪说，'而你，李涛，你的能力可能是解开这个谜团的关键。'</p><p>陈雪告诉李涛，她也是一名异能者，能够控制温度，这就是为什么李涛无法读取她的信息。她提出合作，帮助李涛找到关于自己身世的真相，同时研究异能的秘密。</p><p>李涛不确定是否应该相信她，但他意识到，如果想找到答案，他需要盟友。就在他犹豫的时候，公寓的门被猛地踢开——异能管理局的特工找到了他们。</p><p>陈雪立刻行动，双手发出寒气，冻结了冲进来的特工。'现在相信我了吗？'她对李涛伸出手，'我们得走了！'</p>">第二章：双面间谍</div>
+                
+                <div class="chapter-item" data-type="modern" data-title="第三章：真相碎片" data-image="../images/CB3629EB656DD2B8DE87F7A007C04461.png" data-text="<p>李涛和陈雪逃到了城市郊外的一个废弃工厂。陈雪联系了星辰集团的人，但被告知暂时无法接应他们。</p><p>'我们得自己想办法，'陈雪说，'异能管理局现在肯定在全城搜捕我们。'</p><p>李涛想起了他的大学导师赵教授。'我有个可能会帮助我们的人，'他说，'但我不确定能否信任他。'</p><p>无奈之下，他们冒险联系了赵教授，对方同意在大学附近的一家咖啡馆见面。</p><p>令李涛惊讶的是，赵教授似乎对他的处境一点也不意外。'我一直在等你来找我，'赵教授平静地说，'事实上，我知道的比你想象的多得多。'</p><p>赵教授带他们去了自己的家，在地下室里，李涛看到了令人震惊的一幕：墙上贴满了关于异能现象的研究资料，还有一个巨大的时间线，记录了过去十年发生的各种异能事件。</p><p>'我是观察者协会的成员，'赵教授解释道，'我们是一个古老的组织，致力于记录和研究超自然现象。异能的出现并非偶然，而是一个早已被预言的事件。'</p><p>赵教授拿出一本古老的书籍，上面记载了关于人类进化的预言。'异能是人类进化的必然结果，但政府和某些利益集团试图控制这个过程，这违背了自然规律。'</p><p>当李涛问及自己的身世时，赵教授犹豫了一下，然后说：'你的父亲是最早研究异能现象的科学家之一。他发现了激活人类潜能的方法，但当他意识到这项研究可能被滥用时，试图销毁所有资料。政府不允许这样的事情发生...'</p><p>赵教授的话被突然响起的警报打断。'他们找到这里了，'他迅速站起来，'你们必须离开，去这个地址，那里有你父亲留下的东西。'</p><p>他递给李涛一张纸条，上面写着一个地址。就在这时，门被撞开，一队全副武装的特工冲了进来。</p><p>'走！'赵教授喊道，同时举起双手，闭上眼睛。整个房间突然被一种奇怪的能量笼罩，所有人都像被冻结一般停在原地。</p><p>李涛和陈雪趁机逃离，但李涛回头看到的最后一幕，是赵教授倒在地上，被特工们包围...</p>">第三章：真相碎片</div>
+                
+                <div class="chapter-item" data-type="modern" data-title="第四章：抉择" data-image="../images/4C1E118956A011DC6F6145A65CC7EDD8.png" data-text="<p>李涛和陈雪按照赵教授给的地址，来到了城郊的一座废弃实验室。这里早已荒废多年，但地下室的一个保险柜却完好无损。</p><p>李涛用赵教授给的密码打开了保险柜，里面是一叠文件和一个U盘。文件记录了他父亲的研究，以及一封写给李涛的信。</p><p>'儿子，如果你读到这封信，说明我的预感是对的——我无法陪你长大。我的研究发现了人类潜能的秘密，但这种力量太危险了。政府想要将其武器化，而星辰集团想要商业化。我拒绝了他们，所以我成了目标。我把你送给了我最信任的朋友抚养，希望你能过上普通人的生活。但如果你找到了这封信，说明你已经觉醒了能力。记住，无论你选择什么，都要遵循自己的内心，而不是被他人操控。U盘里有我所有的研究资料，它可能是解开异能起源的钥匙，也可能带来灾难。选择权在你手中。'</p><p>李涛震惊地读完信，陈雪在一旁沉默。突然，她开口道：'我必须向你坦白一件事。星辰集团一直在寻找你父亲的研究资料。我的任务不仅是监视你，还要找到这些资料。'</p><p>李涛感到再次被背叛，但陈雪继续说：'但现在我不确定了。我见识了政府的手段，也了解了更多真相。我不知道星辰集团得到这些资料后会做什么。'</p><p>就在这时，实验室的门被打开，林虎带着几名自由联盟的成员走了进来。'终于找到你了，'他说，'我们得赶紧离开这里。'</p><p>当他看到陈雪时，立刻警惕起来：'她是星辰集团的人！不能相信她！'</p><p>陈雪没有否认，但她说：'我可以解释。而且现在情况复杂，我们有共同的敌人。'</p><p>林虎不为所动：'把资料给我，李涛。自由联盟会确保它不落入错误的人手中。'</p><p>李涛看着手中的U盘，陷入了两难。他不确定是否应该相信林虎，也不确定陈雪的真实意图。更重要的是，他不知道这些资料应该由谁保管，或者是否应该被销毁。</p><p>就在这时，警笛声从远处传来，异能管理局的人也找到了这里。</p><p>李涛必须做出选择：是相信自由联盟，还是相信陈雪？是保存这些可能改变世界的资料，还是按照父亲的暗示，销毁它们？</p><p>时间紧迫，抉择就在此刻...</p>">第四章：抉择</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 章节内容弹出框 -->
+    <div class="chapter-modal" id="chapterModal">
+        <div class="chapter-modal-content">
+            <span class="chapter-modal-close">&times;</span>
+            <h2 class="chapter-title" id="modalTitle"></h2>
+            <img src="" alt="" class="chapter-image" id="modalImage">
+            <div class="chapter-text" id="modalText"></div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // 确保在页面加载时根据当前主题设置正确显示内容
+        document.addEventListener('DOMContentLoaded', function() {
+            // 检查本地存储中的主题设置
+            const currentTheme = localStorage.getItem('theme') || 'ancient';
+            const themeName = currentTheme === 'modern' ? '现代' : '古原';
+            
+            // 手动调用切换内容函数
+            const ancientContent = document.querySelector('.ancient-content');
+            const modernContent = document.querySelector('.modern-content');
+            
+            if (themeName === '古原') {
+                // 显示古原内容，隐藏现代内容
+                if (ancientContent) ancientContent.style.display = 'block';
+                if (modernContent) modernContent.style.display = 'none';
+            } else {
+                // 显示现代内容，隐藏古原内容
+                if (ancientContent) ancientContent.style.display = 'none';
+                if (modernContent) modernContent.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

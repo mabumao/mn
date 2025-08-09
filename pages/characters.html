@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人物 - 古原</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .lore-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .lore-tag {
+            padding: 5px 10px;
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            font-size: 0.9rem;
+        }
+        
+        .relationship-map {
+            margin-top: 30px;
+            position: relative;
+            height: 400px;
+            border: 1px solid #ddd;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .relationship-node {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #fff;
+            border: 2px solid #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .relationship-node:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .relationship-node.main {
+            width: 100px;
+            height: 100px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-width: 3px;
+        }
+        
+        .relationship-line {
+            position: absolute;
+            height: 2px;
+            background-color: #000;
+            transform-origin: left center;
+        }
+        
+        .relationship-label {
+            position: absolute;
+            background-color: #fff;
+            padding: 5px 10px;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+        
+        .relationship-tooltip {
+            position: absolute;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            max-width: 250px;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .relationship-node:hover + .relationship-tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+    <div class="ink-background">
+        <div class="ink-animation"></div>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo" id="theme-toggle"><a href="../index.html"><img src="../images/guyuan.png" alt="古原" class="theme-icon"></a></div>
+            <a href="../index.html" class="home-btn">返回主页</a>
+            <ul class="nav-links">
+                <li><a href="lore.html">世界观</a></li>
+                <li><a href="characters.html" class="active">人物</a></li>
+                <li><a href="narrative.html">故事</a></li>
+                <li><a href="gallery.html">画廊</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="characters-container">
+        <h1 class="lore-title">人物志</h1>
+        
+        <!-- 古原内容 -->
+        <div class="ancient-content">
+            <div class="characters-grid">
+            <!-- 李悼 -->
+            <div class="character-card" data-name="李悼" data-image="../images/8C67769AACC0ACAC51C5D42EAD36EB2A.png" data-status="赤狐，九尾已断其八，四肢显化兽态" data-story="李悼，曾经是天下第一剑客，狐狸宗主，想方设法为族群争夺势力，最后被判罪孽深重。实际上是人类害怕狐狸爬到头上，李悼算祸害人间的大妖，被除妖师合力剿杀。重生之后被发配去养鸡。每死一次就会失去一个人类体征，所以主角手脚变为狐狸，等到完全退化成狐狸体态失去思维能力之后，就是真正死了。">
+                <img src="../images/8C67769AACC0ACAC51C5D42EAD36EB2A.png" alt="李悼" class="character-image">
+                <div class="character-info">
+                    <h2 class="character-name">李悼</h2>
+                    <p>赤狐剑客，重生者</p>
+                    <div class="character-tags">
+                        <span class="character-tag">狐族</span>
+                        <span class="character-tag">剑客</span>
+                        <span class="character-tag">重生</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 老虎朋友 -->
+            <div class="character-card" data-name="老虎" data-image="../images/5FAC80A28F5CFB3CAB599A5BE901D582.png" data-status="虎族，多年未见的知己" data-story="李悼第一世的知己，唯一能看破主角状态变化的人。在李悼重生后，指出他大变样的事情，包括少了很多条尾巴以及四肢变化的事。是李悼为数不多的真心朋友，能够看穿他的伪装。">
+                <img src="../images/5FAC80A28F5CFB3CAB599A5BE901D582.png" alt="老虎" class="character-image">
+                <div class="character-info">
+                    <h2 class="character-name">老虎</h2>
+                    <p>虎族，李悼的挚友</p>
+                    <div class="character-tags">
+                        <span class="character-tag">虎族</span>
+                        <span class="character-tag">挚友</span>
+                        <span class="character-tag">虎宗</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 狗妹 -->
+            <div class="character-card" data-name="狗妹" data-image="../images/0643558135D504BA433665D70C4FDB9E.png" data-status="犬族，表面忠诚的监视者" data-story="看似憨厚的壮实大黄，性格温顺喜欢黏着李悼，常说"你什么样我都喜欢"，把主角对世界的质疑或者奇怪的点通通否认。实际上是人类派来监视李悼的间谍，算得上是青梅竹马，但其实很追名逐利，也很嫉妒主角这种靠实力拼出地位的人。因为狗是人类为了讨好自己的产物，人利用狗的善良欺骗狗族祖先，把他们封掉脉门留他们做忠心伴侣，所以后代都没什么妖力。">
+                <img src="../images/0643558135D504BA433665D70C4FDB9E.png" alt="狗妹" class="character-image">
+                <div class="character-info">
+                    <h2 class="character-name">狗妹</h2>
+                    <p>犬族，表面忠诚的监视者</p>
+                    <div class="character-tags">
+                        <span class="character-tag">犬族</span>
+                        <span class="character-tag">监视者</span>
+                        <span class="character-tag">青梅竹马</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 终极BOSS -->
+            <div class="character-card" data-name="养母" data-image="../images/CB3629EB656DD2B8DE87F7A007C04461.png" data-status="人类女性，仙界派来的监视者" data-story="在李悼濒死时搭救了他的人类女性，让李悼对人类有很大改观。与李悼隐居山村生活了一段时间，成为他的养母。然而，她实际上是终极BOSS，是仙界派来监视狐狸动向的人。李悼后来得知这个真相后，心灰意冷，对世界彻底绝望。">
+                <img src="../images/CB3629EB656DD2B8DE87F7A007C04461.png" alt="养母" class="character-image">
+                <div class="character-info">
+                    <h2 class="character-name">养母</h2>
+                    <p>人类女性，仙界派来的监视者</p>
+                    <div class="character-tags">
+                        <span class="character-tag">人类</span>
+                        <span class="character-tag">仙界</span>
+                        <span class="character-tag">终极BOSS</span>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        
+        <!-- 现代内容 -->
+        <div class="modern-content" style="display: none;">
+            <div class="characters-grid">
+                <!-- 李涛 -->
+                <div class="character-card" data-name="李涛" data-image="../images/8C67769AACC0ACAC51C5D42EAD36EB2A.png" data-status="大学生，拥有感知他人情绪和记忆的异能" data-story="李涛，一名普通大学生，在一次意外事件中觉醒了异能，能够感知他人的情绪和记忆片段。这种能力让他看到了这个城市表面下的黑暗面，也让他开始质疑自己的身世。他发现自己的养父母对他隐瞒了很多事情，而他的生父可能与异能现象的起源有关。在寻找真相的过程中，他被卷入了异能者与政府之间的冲突，面临着身份认同和道德选择的挑战。">
+                    <img src="../images/8C67769AACC0ACAC51C5D42EAD36EB2A.png" alt="李涛" class="character-image">
+                    <div class="character-info">
+                        <h2 class="character-name">李涛</h2>
+                        <p>大学生，异能觉醒者</p>
+                        <div class="character-tags">
+                            <span class="character-tag">感知系</span>
+                            <span class="character-tag">主角</span>
+                            <span class="character-tag">觉醒者</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 林虎 -->
+                <div class="character-card" data-name="林虎" data-image="../images/5FAC80A28F5CFB3CAB599A5BE901D582.png" data-status="自由联盟成员，拥有超强力量的异能者" data-story="林虎，自由联盟的核心成员，拥有超强力量和耐力的异能。曾经是特种部队的精英，在一次秘密任务中觉醒异能后被政府秘密收编。后来发现自己只是实验品，愤而叛逃，加入了自由联盟。他是李涛的导师和朋友，教导他如何控制和使用自己的能力，同时也警告他不要轻信任何人。林虎性格直爽，行动果断，但内心深处对过去的经历充满愧疚，希望通过帮助其他异能者来赎罪。">
+                    <img src="../images/5FAC80A28F5CFB3CAB599A5BE901D582.png" alt="林虎" class="character-image">
+                    <div class="character-info">
+                        <h2 class="character-name">林虎</h2>
+                        <p>自由联盟成员，李涛的导师</p>
+                        <div class="character-tags">
+                            <span class="character-tag">力量系</span>
+                            <span class="character-tag">导师</span>
+                            <span class="character-tag">前军人</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 陈雪 -->
+                <div class="character-card" data-name="陈雪" data-image="../images/0643558135D504BA433665D70C4FDB9E.png" data-status="星辰集团研究员，表面友好的监视者" data-story="陈雪，星辰集团的高级研究员，表面上是李涛的大学学姐和好友，实际上受命监视他的异能发展。她拥有控制温度的异能，性格看似温和友善，总是对李涛嘘寒问暖，实则心思缜密，善于伪装。她对李涛的关注并非全是任务需要，也有真实的感情成分，这让她在忠于组织和保护李涛之间陷入矛盾。陈雪的父亲是星辰集团的高层，她的家族与异能研究有着深厚的渊源，她自己也在寻找异能起源的真相。">
+                    <img src="../images/0643558135D504BA433665D70C4FDB9E.png" alt="陈雪" class="character-image">
+                    <div class="character-info">
+                        <h2 class="character-name">陈雪</h2>
+                        <p>星辰集团研究员，表面友好的监视者</p>
+                        <div class="character-tags">
+                            <span class="character-tag">温度系</span>
+                            <span class="character-tag">监视者</span>
+                            <span class="character-tag">研究员</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 赵教授 -->
+                <div class="character-card" data-name="赵教授" data-image="../images/CB3629EB656DD2B8DE87F7A007C04461.png" data-status="观察者协会成员，李涛的大学导师" data-story="赵教授，李涛的大学导师，表面上是一位普通的历史学教授，实际上是观察者协会的重要成员。他拥有预知未来片段的能力，多年来一直在寻找能够改变预言中黑暗结局的关键人物。当他发现李涛可能是那个人时，便以导师的身份接近他，暗中引导他发展能力和认识真相。赵教授知道很多关于异能起源的秘密，但他选择逐步透露，因为他相信李涛需要自己找到答案才能真正成长。他是李涛最信任的人之一，但他也有自己的议程和秘密。">
+                    <img src="../images/CB3629EB656DD2B8DE87F7A007C04461.png" alt="赵教授" class="character-image">
+                    <div class="character-info">
+                        <h2 class="character-name">赵教授</h2>
+                        <p>观察者协会成员，李涛的大学导师</p>
+                        <div class="character-tags">
+                            <span class="character-tag">预知系</span>
+                            <span class="character-tag">导师</span>
+                            <span class="character-tag">观察者</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 角色详情模态框 -->
+        <div class="character-detail">
+            <div class="character-detail-close">&times;</div>
+            <div class="character-detail-content">
+                <div class="character-detail-image"></div>
+                <div class="character-detail-info">
+                    <h2 class="character-detail-name"></h2>
+                    <p class="character-detail-status"></p>
+                    
+                    <div class="character-detail-traits">
+                        <h3>性格特点</h3>
+                        
+                        <!-- 李悼的性格特点 -->
+                        <div class="trait-bar" data-character="李悼">
+                            <span class="trait-name">善良 vs 残暴</span>
+                            <div class="trait-bar-container">
+                                <div class="trait-bar-fill" style="width: 70%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="trait-bar" data-character="李悼">
+                            <span class="trait-name">理智 vs 冲动</span>
+                            <div class="trait-bar-container">
+                                <div class="trait-bar-fill" style="width: 40%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="trait-bar" data-character="李悼">
+                            <span class="trait-name">内向 vs 外向</span>
+                            <div class="trait-bar-container">
+                                <div class="trait-bar-fill" style="width: 30%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="trait-bar" data-character="李悼">
+                            <span class="trait-name">忠诚 vs 背叛</span>
+                            <div class="trait-bar-container">
+                                <div class="trait-bar-fill" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="trait-bar" data-character="李悼">
+                            <span class="trait-name">乐观 vs 悲观</span>
+                            <div class="trait-bar-container">
+                                <div class="trait-bar-fill" style="width: 20%;"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- 老虎的性格特点 -->
+                        <div class="trait-bar" data-character="老虎">
+                            <span class="trait-name">善良 vs 残暴</span>
+                            <div class="trait-bar-container">
+                                <div class="trait-bar-fill" style="width: 60%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="trait-bar" data-character="老虎">
+                            <span class="trait-name">理智 vs 冲动</span>
+                            <div class="trait-bar-container">
+                                <div class="trait-bar-fill" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="trait-bar" data-character="老虎">
+                            <span class="trait-name">内向 vs 外向</span>
+                            <div class="trait-bar-container">
+                                <div class="trait-bar-fill" style="width: 65%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="trait-bar" data-character="老虎">
+                            <span class="trait-name">忠诚 vs 背叛</span>
+                            <div class="trait-bar-container">
+                                <div class="trait-bar-fill" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="trait-bar" data-character="老虎">
+                            <span class="trait-name">乐观 vs 悲观</span>
+                            <div class="trait-bar-container">
+                                <div class="trait-bar-fill" style="width: 70%;"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- 狗妹的性格特点 -->
+                        <div class="trait-bar" data-character="狗妹">
+                            <span class="trait-name">善良 vs 残暴</span>
+                            <div class="trait-bar-container">
+                                <div class="trait-bar-fill" style="width: 40%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="trait-bar" data-character="狗妹">
+                            <span class="trait-name">理智 vs 冲动</span>
+                            <div class="trait-bar-container">
+                                <div class="trait-bar-fill" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="trait-bar" data-character="狗妹">
+                            <span class="trait-name">内向 vs 外向</span>
+                            <div class="trait-bar-container">
+                                <div class="trait-bar-fill" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="trait-bar" data-character="狗妹">
+                            <span class="trait-name">忠诚 vs 背叛</span>
+                            <div class="trait-bar-container">
+                                <div class="trait-bar-fill" style="width: 20%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="trait-bar" data-character="狗妹">
+                            <span class="trait-name">乐观 vs 悲观</span>
+                            <div class="trait-bar-container">
+                                <div class="trait-bar-fill" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- 养母的性格特点 -->
+                        <div class="trait-bar" data-character="养母">
+                            <span class="trait-name">善良 vs 残暴</span>
+                            <div class="trait-bar-container">
+                                <div class="trait-bar-fill" style="width: 30%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="trait-bar" data-character="养母">
+                            <span class="trait-name">理智 vs 冲动</span>
+                            <div class="trait-bar-container">
+                                <div class="trait-bar-fill" style="width: 95%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="trait-bar" data-character="养母">
+                            <span class="trait-name">内向 vs 外向</span>
+                            <div class="trait-bar-container">
+                                <div class="trait-bar-fill" style="width: 50%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="trait-bar" data-character="养母">
+                            <span class="trait-name">忠诚 vs 背叛</span>
+                            <div class="trait-bar-container">
+                                <div class="trait-bar-fill" style="width: 15%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="trait-bar" data-character="养母">
+                            <span class="trait-name">乐观 vs 悲观</span>
+                            <div class="trait-bar-container">
+                                <div class="trait-bar-fill" style="width: 40%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3>关系网络</h3>
+                    <div class="relationship-map">
+                        <!-- 李悼（中心） -->
+                        <div class="relationship-node main" style="top: 160px; left: 200px;">李悼</div>
+                        
+                        <!-- 老虎 -->
+                        <div class="relationship-node" style="top: 80px; left: 350px;">老虎</div>
+                        <div class="relationship-tooltip" style="top: 50px; left: 350px;">多年未见，第一世的知己，唯一能看破主角状态变化的人</div>
+                        <div class="relationship-line" style="top: 160px; left: 250px; width: 120px; transform: rotate(-30deg);"></div>
+                        <div class="relationship-label" style="top: 110px; left: 290px;">挚友</div>
+                        
+                        <!-- 狗妹 -->
+                        <div class="relationship-node" style="top: 250px; left: 350px;">狗妹</div>
+                        <div class="relationship-tooltip" style="top: 280px; left: 350px;">表面忠诚，实际监视，青梅竹马却心怀嫉妒</div>
+                        <div class="relationship-line" style="top: 200px; left: 250px; width: 120px; transform: rotate(30deg);"></div>
+                        <div class="relationship-label" style="top: 230px; left: 290px;">监视者</div>
+                        
+                        <!-- 养母 -->
+                        <div class="relationship-node" style="top: 160px; left: 50px;">养母</div>
+                        <div class="relationship-tooltip" style="top: 130px; left: 50px;">救命恩人，实则终极BOSS，仙界派来监视狐狸动向</div>
+                        <div class="relationship-line" style="top: 160px; left: 90px; width: 110px;"></div>
+                        <div class="relationship-label" style="top: 130px; left: 120px;">宿敌</div>
+                    </div>
+                    
+                    <div class="character-detail-story"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const characterCards = document.querySelectorAll('.character-card');
+            const characterDetail = document.querySelector('.character-detail');
+            const characterDetailClose = document.querySelector('.character-detail-close');
+            const traitBars = document.querySelectorAll('.trait-bar');
+            
+            // 隐藏所有性格特点
+            traitBars.forEach(bar => {
+                bar.style.display = 'none';
+            });
+            
+            characterCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const name = this.getAttribute('data-name');
+                    const image = this.getAttribute('data-image');
+                    const status = this.getAttribute('data-status');
+                    const story = this.getAttribute('data-story');
+                    
+                    // 更新详情内容
+                    document.querySelector('.character-detail-name').textContent = name;
+                    document.querySelector('.character-detail-status').textContent = status;
+                    document.querySelector('.character-detail-image').style.backgroundImage = `url(${image})`;
+                    document.querySelector('.character-detail-story').textContent = story;
+                    
+                    // 显示对应角色的性格特点
+                    traitBars.forEach(bar => {
+                        if (bar.getAttribute('data-character') === name) {
+                            bar.style.display = 'flex';
+                        } else {
+                            bar.style.display = 'none';
+                        }
+                    });
+                    
+                    // 显示详情
+                    characterDetail.classList.add('active');
+                });
+            });
+            
+            characterDetailClose.addEventListener('click', function() {
+                characterDetail.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
